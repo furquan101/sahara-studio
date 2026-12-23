@@ -1,0 +1,232 @@
+/* Sahara feedback widget. Every class is prefixed `sfb-` so nothing here
+   leaks into, or is overridden by, the rest of the site's CSS. */
+
+.sfb-root {
+  --sfb-bg: #151517;
+  --sfb-raised: #1c1c1f;
+  --sfb-line: rgba(255, 255, 255, .1);
+  --sfb-line-strong: rgba(255, 255, 255, .18);
+  --sfb-text: #ededed;
+  --sfb-muted: #9a9a9a;
+  --sfb-pink: #ff6278;
+  --sfb-green: #65d99e;
+  /* One type scale for the whole panel. */
+  --sfb-title: 16px;
+  --sfb-label: 13px;
+  --sfb-control: 14px;
+  --sfb-helper: 12px;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  color: var(--sfb-text);
+}
+
+.sfb-root button, .sfb-root select, .sfb-root input, .sfb-root textarea { font-family: inherit; }
+.sfb-root button { cursor: pointer; }
+.sfb-root button:disabled { cursor: not-allowed; opacity: .45; }
+.sfb-root :focus-visible { outline: 2px solid var(--sfb-green); outline-offset: 2px; }
+
+/* The launcher: a round bug button in the bottom-right corner. In live
+   practice that corner sits beside the centred mic controls, clear of them
+   and of the phrase cards. */
+.sfb-fab {
+  position: fixed;
+  z-index: 9990;
+  right: 20px;
+  bottom: 20px;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--sfb-line-strong);
+  border-radius: 50%;
+  color: var(--sfb-text);
+  background: rgba(21, 21, 23, .92);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .4);
+  backdrop-filter: blur(10px);
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+.sfb-fab:hover { border-color: rgba(101, 217, 158, .55); background: #1f1f22; transform: translateY(-2px); }
+
+/* On load the bug crawls up from the bottom edge of the button to the
+   middle, tilting side to side like it is stepping, then stops for good.
+   overflow: hidden lets it emerge from under the rim instead of floating in
+   below the button. */
+.sfb-fab { overflow: hidden; }
+.sfb-fab svg { animation: sfb-bug-crawl 2s cubic-bezier(.25, .6, .3, 1) .9s both; }
+@keyframes sfb-bug-crawl {
+  0% { translate: 0 26px; rotate: 0deg; }
+  15% { rotate: -7deg; }
+  30% { translate: 0 15px; rotate: 6deg; }
+  45% { rotate: -5deg; }
+  60% { translate: 0 5px; rotate: 4deg; }
+  75% { rotate: -2deg; }
+  90% { translate: 0 .5px; rotate: 1deg; }
+  100% { translate: 0 0; rotate: 0deg; }
+}
+
+.sfb-panel {
+  position: fixed;
+  z-index: 9991;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  width: min(390px, calc(100vw - 40px));
+  max-height: calc(100dvh - 40px);
+  overflow: hidden;
+  border: 1px solid var(--sfb-line);
+  border-radius: 16px;
+  background: var(--sfb-bg);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+  animation: sfb-rise .22s cubic-bezier(.2, .8, .25, 1);
+}
+@keyframes sfb-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.sfb-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 14px; border-bottom: 1px solid var(--sfb-line); }
+.sfb-header h2 { margin: 0; font-size: var(--sfb-title); font-weight: 700; letter-spacing: -.2px; }
+.sfb-icon { display: grid; width: 32px; height: 32px; place-items: center; padding: 0; border: 1px solid var(--sfb-line); border-radius: 50%; color: var(--sfb-muted); background: transparent; font-size: 18px; line-height: 1; }
+.sfb-icon:hover { color: var(--sfb-text); border-color: var(--sfb-line-strong); }
+
+.sfb-form, .sfb-sent { display: grid; gap: 16px; padding: 16px 18px 18px; overflow-y: auto; overscroll-behavior: contain; }
+
+.sfb-field { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.sfb-field > span { padding: 0; color: #d6d6d6; font-size: var(--sfb-label); font-weight: 500; }
+.sfb-field em { color: var(--sfb-pink); font-style: normal; }
+.sfb-field > span small { margin-left: 6px; color: #7a7a7a; font-size: var(--sfb-helper); font-weight: 400; }
+
+.sfb-root select {
+  width: 100%;
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 0 38px 0 12px;
+  border: 1px solid var(--sfb-line);
+  border-radius: 10px;
+  color: var(--sfb-text);
+  background: var(--sfb-raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5 6 6.5l5-5' stroke='%239a9a9a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+  font-size: var(--sfb-control);
+  color-scheme: dark;
+  appearance: none;
+  cursor: pointer;
+}
+.sfb-root select:focus { outline: none; border-color: rgba(101, 217, 158, .6); box-shadow: 0 0 0 3px rgba(101, 217, 158, .14); }
+
+.sfb-root textarea, .sfb-root input[type="email"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid var(--sfb-line);
+  border-radius: 10px;
+  color: var(--sfb-text);
+  background: var(--sfb-raised);
+  font-size: var(--sfb-control);
+  line-height: 1.45;
+}
+.sfb-root textarea { min-height: 96px; resize: vertical; }
+.sfb-root textarea::placeholder, .sfb-root input::placeholder { color: #6f6f6f; }
+.sfb-root textarea:focus, .sfb-root input[type="email"]:focus { outline: none; border-color: rgba(101, 217, 158, .6); box-shadow: 0 0 0 3px rgba(101, 217, 158, .14); }
+
+/* Two big choices, stacked full width: take a screenshot, or upload. */
+.sfb-capture-row { display: grid; gap: 8px; }
+.sfb-root .sfb-tile {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 16px;
+  border: 1px dashed var(--sfb-line-strong);
+  border-radius: 12px;
+  color: #8a8a8a;
+  background: rgba(255, 255, 255, .015);
+  text-align: left;
+  transition: border-color .15s ease, color .15s ease, background .15s ease;
+}
+.sfb-root .sfb-tile > svg { flex: 0 0 auto; }
+.sfb-root .sfb-tile > span { display: grid; gap: 2px; }
+.sfb-root .sfb-tile strong { color: #d6d6d6; font-size: var(--sfb-control); font-weight: 500; }
+.sfb-root .sfb-tile small { color: #7a7a7a; font-size: var(--sfb-helper); }
+.sfb-root .sfb-tile:hover:not(:disabled) { border-color: rgba(101, 217, 158, .5); background: rgba(101, 217, 158, .04); }
+.sfb-root .sfb-tile.is-dragging { border-color: var(--sfb-green); background: rgba(101, 217, 158, .06); }
+
+/* Characters still needed in Details; empty once there's enough. */
+.sfb-count { min-height: 1em; color: #7a7a7a; font-size: var(--sfb-helper); text-align: right; }
+
+.sfb-captures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 2px 0 0; padding: 0; list-style: none; }
+.sfb-captures li { position: relative; }
+.sfb-thumb { display: grid; gap: 4px; width: 100%; padding: 0; border: 0; color: var(--sfb-muted); background: transparent; text-align: left; }
+.sfb-thumb img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--sfb-line); border-radius: 8px; background: #0c0c0d; }
+.sfb-thumb:hover img { border-color: var(--sfb-line-strong); }
+.sfb-thumb span { overflow: hidden; font-size: var(--sfb-helper); text-overflow: ellipsis; white-space: nowrap; }
+.sfb-remove { position: absolute; top: -6px; right: -6px; display: grid; width: 22px; height: 22px; place-items: center; padding: 0; border: 1px solid var(--sfb-line-strong); border-radius: 50%; color: var(--sfb-text); background: #232326; font-size: 13px; line-height: 1; }
+.sfb-hint { color: #7a7a7a; font-size: var(--sfb-helper); }
+
+.sfb-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.sfb-error { margin: 0; padding: 9px 11px; border: 1px solid rgba(255, 98, 120, .35); border-radius: 9px; color: #ffb3bf; background: rgba(255, 98, 120, .08); font-size: var(--sfb-helper); }
+
+.sfb-footer { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+/* A full-width rule above Send, matching the one under the header. */
+.sfb-submit { display: grid; gap: 10px; margin: 2px -18px 0; padding: 16px 18px 0; border-top: 1px solid var(--sfb-line); }
+.sfb-root .sfb-send { width: 100%; min-height: 42px; border-radius: 10px; font-size: var(--sfb-control); }
+.sfb-primary { flex: 0 0 auto; min-height: 42px; padding: 0 18px; border: 0; border-radius: 999px; color: #111; background: #f2f2f2; font-size: var(--sfb-control); font-weight: 600; }
+.sfb-primary:hover:not(:disabled) { background: #fff; }
+.sfb-ghost { min-height: 42px; padding: 0 16px; border: 1px solid var(--sfb-line); border-radius: 999px; color: var(--sfb-text); background: transparent; font-size: var(--sfb-control); }
+
+.sfb-sent { justify-items: center; padding-top: 26px; text-align: center; }
+.sfb-sent p { max-width: 280px; margin: 0; color: #bdbdbd; font-size: var(--sfb-control); line-height: 1.5; }
+.sfb-sent .sfb-footer { width: 100%; justify-content: center; }
+.sfb-sent-mark { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; color: #111; background: var(--sfb-green); font-size: 20px; font-weight: 700; }
+
+/* While a screenshot is taken the panel steps aside (so it isn't in the
+   picture) and this bright bar takes its place, the same width. */
+.sfb-busy {
+  position: fixed;
+  z-index: 9996;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: min(390px, calc(100vw - 40px));
+  min-height: 52px;
+  padding: 0 18px;
+  border-radius: 14px;
+  color: #111;
+  background: #f2f2f2;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .5);
+  font-size: var(--sfb-control);
+  font-weight: 600;
+}
+.sfb-spinner { width: 16px; height: 16px; border: 2px solid rgba(17, 17, 17, .2); border-top-color: #111; border-radius: 50%; animation: sfb-spin .7s linear infinite; }
+@keyframes sfb-spin { to { transform: rotate(360deg); } }
+
+/* Markup editor. */
+.sfb-annotator { position: fixed; z-index: 9998; inset: 0; display: grid; grid-template-rows: auto 1fr auto; gap: 10px; padding: 14px; background: rgba(8, 8, 9, .96); }
+.sfb-annotator-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.sfb-annotator-tools, .sfb-annotator-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sfb-annotator-tools button { min-height: 36px; padding: 0 12px; border: 1px solid var(--sfb-line); border-radius: 999px; color: var(--sfb-muted); background: transparent; font-size: var(--sfb-label); }
+.sfb-annotator-tools button.is-active { border-color: transparent; color: #111; background: #f2f2f2; font-weight: 600; }
+.sfb-annotator-divider { width: 1px; height: 20px; margin: 0 4px; background: var(--sfb-line); }
+.sfb-annotator-stage { display: grid; min-height: 0; place-items: center; overflow: hidden; }
+.sfb-annotator-stage canvas { max-width: 100%; max-height: 100%; border: 1px solid var(--sfb-line); border-radius: 8px; cursor: crosshair; touch-action: none; }
+.sfb-annotator-tip { margin: 0; color: var(--sfb-muted); font-size: var(--sfb-helper); text-align: center; }
+
+/* Phones: the panel becomes a bottom sheet with thumb-sized controls. */
+@media (max-width: 560px) {
+  .sfb-fab { right: 16px; bottom: 16px; width: 44px; height: 44px; }
+  .sfb-panel { right: 0; bottom: 0; left: 0; width: 100%; max-height: 88dvh; border-right: 0; border-bottom: 0; border-left: 0; border-radius: 18px 18px 0 0; }
+  .sfb-root select { min-height: 44px; }
+  /* 16px stops iOS zooming in on focus; the rest of the scale follows. */
+  .sfb-root { --sfb-control: 16px; --sfb-label: 14px; --sfb-helper: 13px; }
+  .sfb-primary { flex: 1; }
+  .sfb-busy { right: 0; bottom: 0; width: 100%; min-height: 60px; border-radius: 18px 18px 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sfb-panel { animation: none; }
+  .sfb-spinner { animation-duration: 1.6s; }
+  .sfb-fab, .sfb-tile { transition: none; }
+  .sfb-fab svg { animation: none; }
+}

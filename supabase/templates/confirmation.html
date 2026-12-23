@@ -1,0 +1,99 @@
+<!--
+  Supabase email template: "Confirm signup" (sent to NEW learners).
+  Paste into Supabase > Authentication > Email Templates > Confirm signup.
+  Suggested subject: Welcome on board
+
+  Design mirrors the sign-in modal in app/page.tsx:
+  #111 card, #353535 border, #f1f1f1 button, light-weight headline.
+  Email clients ignore external CSS, so every style is inline and the
+  layout uses tables (the one layout method that works in Outlook too).
+  The link carries {{ .TokenHash }}, which /auth/callback verifies on the server,
+  so it works in any browser (including the Gmail app's).
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Tells mail apps this email is already dark, so they don't recolour it. -->
+  <meta name="color-scheme" content="dark">
+  <meta name="supported-color-schemes" content="dark">
+  <title>Welcome on board</title>
+</head>
+<body style="margin:0;padding:0;background:#000000;">
+  <!-- Preview text shown next to the subject in the inbox list. -->
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#000000;">
+    Tap to sign in. Your 10 free voice minutes are waiting.
+  </div>
+
+  <!-- Outer table: the black page background. -->
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#000000" style="background:#000000;">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+
+        <!-- The card, same width as the modal (520px). -->
+        <table role="presentation" width="520" cellpadding="0" cellspacing="0" border="0" bgcolor="#111111" style="width:100%;max-width:520px;background:#111111;border:1px solid #353535;border-radius:18px;">
+          <tr>
+            <td style="padding:40px 44px;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#f0f0f0;">
+
+              <!-- Brand row: logo + name. -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="padding-right:8px;vertical-align:middle;">
+                    <img src="{{ .SiteURL }}/apple-touch-icon.png" width="24" height="24" alt="" style="display:block;border:0;border-radius:7px;">
+                  </td>
+                  <td style="vertical-align:middle;font-size:13px;font-weight:500;color:#ededed;letter-spacing:-0.2px;">
+                    Sahara Studio
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Eyebrow, headline, supporting line. -->
+              <p style="margin:26px 0 11px;font-size:13px;font-weight:450;color:#b2b2b2;">Welcome on board</p>
+              <h1 style="margin:0;font-size:36px;font-weight:300;letter-spacing:-1.5px;line-height:1.06;color:#f2f2f2;">Get ready to practise Arabic</h1>
+              <p style="margin:13px 0 0;font-size:14px;font-weight:350;line-height:1.5;color:#a1a1a1;">
+                Tap the button to sign in. Your 10 free voice minutes are waiting.
+              </p>
+
+              <!-- Divider (same #2d2d2d as the modal). -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr><td height="22" style="font-size:0;line-height:0;">&nbsp;</td></tr>
+                <tr><td height="1" bgcolor="#2d2d2d" style="font-size:0;line-height:0;background:#2d2d2d;">&nbsp;</td></tr>
+                <tr><td height="24" style="font-size:0;line-height:0;">&nbsp;</td></tr>
+              </table>
+
+              <!-- Primary button: the one action, in the high-contrast light colour. -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="center" bgcolor="#f1f1f1" style="border-radius:8px;background:#f1f1f1;">
+                    <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&amp;type=email&amp;next=/" style="display:block;padding:15px 20px;font-size:13px;font-weight:600;color:#111111;text-decoration:none;border-radius:8px;">
+                      Sign in and start practising &rarr;
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Fallback: plain link for clients that block buttons. -->
+              <p style="margin:20px 0 0;font-size:12px;font-weight:350;line-height:1.5;color:#727272;">
+                Button not working? Paste this link into your browser:<br>
+                <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&amp;type=email&amp;next=/" style="color:#999999;word-break:break-all;">{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&amp;type=email&amp;next=/</a>
+              </p>
+
+              <!-- Footer. -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr><td height="22" style="font-size:0;line-height:0;">&nbsp;</td></tr>
+                <tr><td height="1" bgcolor="#2d2d2d" style="font-size:0;line-height:0;background:#2d2d2d;">&nbsp;</td></tr>
+              </table>
+              <p style="margin:20px 0 0;font-size:11px;line-height:1.5;color:#727272;text-align:center;">
+                This link works once and expires soon. If you didn&rsquo;t ask for it, you can ignore this email.
+              </p>
+
+            </td>
+          </tr>
+        </table>
+
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

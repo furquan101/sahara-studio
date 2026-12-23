@@ -19,7 +19,7 @@
     "@phosphor-icons/react": "^2.1.10",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.116.0",
-    "@vercel/oidc": "4.0.2",
+    "@vercel/oidc": "6.0.5",
     "drizzle-orm": "0.45.2",
     "google-auth-library": "11.3.1",
     "modern-screenshot": "^4.7.0",
